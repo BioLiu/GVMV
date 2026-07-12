@@ -7,7 +7,7 @@ class GeneFeaturesSerializer(serializers.Serializer):
     genomic = serializers.CharField(required=False, allow_blank=True)
     cDNA = serializers.CharField(required=False, allow_blank=True)
     accession = serializers.CharField(required=False, allow_blank=True)
-    protein = serializers.CharField(required=True)
+    protein = serializers.CharField(required=False, allow_blank=True)
     geneFeatureBed = serializers.CharField(required=False, allow_blank=True)
     geneFeatureGFF = serializers.CharField(required=False, allow_blank=True)
     numericalVariationFeatureBasic = serializers.CharField(required=False, allow_blank=True)

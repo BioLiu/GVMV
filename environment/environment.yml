@@ -4,7 +4,6 @@ name: varview
 channels:
   - conda-forge
   - bioconda
-  - defaults
 dependencies:
   - python==3.8.12
   - exonerate>=2.4

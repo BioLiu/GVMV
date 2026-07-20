@@ -152,3 +152,6 @@ CELERY_RESULT_SERIALIZER = 'json'
 SNAKEMAKE_CONFIG = {
     'use_conda': True,
 }
+
+# Number of days to retain Celery task results. Defaults to 2 days.
+CELERY_RESULT_EXPIRES_DAYS = os.environ.get('CELERY_RESULT_EXPIRES_DAYS', 2)

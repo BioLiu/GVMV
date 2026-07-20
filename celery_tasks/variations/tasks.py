@@ -49,13 +49,13 @@ def variation_analysis(submission_data, task_id):
         if len(optional_numerical_variation_feature_li) == 0:
             optional_numerical_variation_feature = '@'
         else:
-            optional_numerical_variation_feature = '|'.join(optional_numerical_variation_feature_li)
+            optional_numerical_variation_feature = '\\|'.join(optional_numerical_variation_feature_li)
 
         optional_text_variation_feature_li = list(set(text_variation_feature) - set([basic_text_feature]))
         if len(optional_text_variation_feature_li) == 0:
             optional_text_variation_feature = '@'
         else:
-            optional_text_variation_feature = '|'.join(optional_text_variation_feature_li)
+            optional_text_variation_feature = '\\|'.join(optional_text_variation_feature_li)
         # 根据task_id构建变异分析任务的目录
         workdir = f"{VARIATION_ROOT}/{task_id}"
         create_workdir(workdir)
@@ -89,7 +89,19 @@ def variation_analysis(submission_data, task_id):
         # 若为transcript, 则调用BioPython，从NCBI提取转录本的GFF和蛋白质序列
         if gene_features['type'] == 'accession':
             transcript_id = gene_features.get('accession', '')
-            fetch_transcript_biopython(accession=transcript_id, email=NCBI_EMAIL, workdir=workdir)
+            try:
+                fetch_transcript_biopython(accession=transcript_id, email=NCBI_EMAIL, workdir=workdir)
+            except Exception as e:
+                logger.error(f"Failed to fetch transcript for task {task_id}: {str(e)}")
+                # 更新任务状态为 FAILURE
+                task_record.status = 'FAILURE'
+                task_record.error_message = (f"Failed to fetch transcript for task {task_id}. Please verify the "
+                                             f"transcript entry on NCBI. If the transcript is not available, "
+                                             f"you may create the job using pre-prepared gene feature files (GFF/BED) "
+                                             f"or gene sequences.")
+                task_record.completed_at = timezone.now()
+                task_record.save()
+                raise e
         else:
             # 写入蛋白质序列
             with open(f"{workdir}/protein.fasta", 'w') as f:
@@ -134,16 +146,16 @@ def variation_analysis(submission_data, task_id):
         # 启动Snakemake任务
         snakemake_file_variation_analysis = os.path.join(SNAKEMAKE_CONFIG_ROOT, 'VariationAnalysis/smk/variation_analysis.smk')
         conda_prefix = os.environ.get('CONDA_PREFIX', '/opt/conda/envs')
-        success = snakemake(
-            snakefile=snakemake_file_variation_analysis,
-            config=config,
-            workdir=workdir,
-            quiet=True,
-            use_conda=True,
-            conda_prefix=conda_prefix
-        )
-        # 存储Snakemake运行结果
-        if success:
+        try:
+            snakemake(
+                snakefile=snakemake_file_variation_analysis,
+                config=config,
+                workdir=workdir,
+                quiet=True,
+                use_conda=True,
+                conda_prefix=conda_prefix
+            )
+            # 存储Snakemake运行结果
             print(f"Analysis completed successfully. Results in: {workdir}/final_result.json")
             # 更新任务状态为 SUCCESS
             task_record.status = 'SUCCESS'
@@ -152,19 +164,21 @@ def variation_analysis(submission_data, task_id):
             task_record.completed_at = timezone.now()
             task_record.save()
             logger.info(f"Variation analysis completed for task {task_id}")
-        else:
-            logger.error(f"Variation analysis failed for task {task_id}: {str(success)}")
+        except Exception as e:
+            logger.error(f"Variation analysis failed for task {task_id}: {str(e)}")
             task_record.status = 'FAILURE'
-            task_record.error_message = str(success)
+            task_record.error_message = f"Failed to combine features for task {task_id}. Please verify the gene and variant features, then retry later."
             task_record.completed_at = timezone.now()
             task_record.save()
+            raise e
         # endregion
 
     except Exception as e:
         logger.error(f"Variation analysis failed for task {task_id}: {str(e)}")
         # 更新任务状态为 FAILURE
         task_record.status = 'FAILURE'
-        task_record.error_message = str(e)
+        task_record.error_message = (f"Failed to combine features for task {task_id}. Please verify the gene and "
+                                     f"variant features, then retry later.")
         task_record.completed_at = timezone.now()
         task_record.save()
         raise e

@@ -44,5 +44,6 @@ class TaskStatusSerializer(serializers.ModelSerializer):
             'error_message',
             'created_at',
             'started_at',
-            'completed_at'
+            'completed_at',
+            'destroy_at'
         ]

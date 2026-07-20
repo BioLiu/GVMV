@@ -1,7 +1,8 @@
-import json
 from django.db import models
+from django.conf import settings
 from django.utils import timezone
 from datetime import timedelta
+CELERY_RESULT_EXPIRES_DAYS = settings.CELERY_RESULT_EXPIRES_DAYS
 
 
 class CeleryTaskRecord(models.Model):
@@ -36,7 +37,7 @@ class CeleryTaskRecord(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.destroy_at:
-            self.destroy_at = timezone.now() + timedelta(days=7)
+            self.destroy_at = timezone.now() + timedelta(days=CELERY_RESULT_EXPIRES_DAYS)
         super().save(*args, **kwargs)
 
     def __str__(self):

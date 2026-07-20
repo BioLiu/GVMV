@@ -69,7 +69,11 @@ Open your browser and go to: [http://localhost:8080](http://localhost:8080)
 If you use GVMV in your research, please cite our GitHub repository as: Shen, Y., & Liu, C. (2026). GVMV: Gene Variant Map Viewer [Software]. GitHub. https://github.com/BioLiu/GVMV
 
 ## License
-[MIT License](https://opensource.org/licenses/MIT)
+This project is distributed under the [MIT License](https://opensource.org/licenses/MIT).  
+Please note that the tool accesses the NCBI E-utilities and SMART APIs; therefore, any use of this tool is subject to the terms and conditions set forth by [NCBI](https://www.ncbi.nlm.nih.gov) and [SMART](https://smart.embl.de/). It is the user's responsibility to review and adhere to those policies.
 
 ## Contact & Support
 For questions or bug reports, please open an issue on [GitHub](https://github.com/BioLiu/GVMV/issues).
+
+## Data Privacy Statement
+The public server processes data in real-time for visualization purposes only. Data is retained for a maximum of 48 hours from the time of task creation, after which it is automatically deleted. We do not distribute or share any user-submitted variant data or sequences. For sensitive data, we recommend using the local deployment version.

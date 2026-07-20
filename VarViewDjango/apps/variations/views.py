@@ -1,3 +1,4 @@
+import logging
 from django.conf import settings
 from rest_framework import status
 from rest_framework.views import APIView
@@ -10,14 +11,23 @@ from .serializers import (
 )
 from celery_tasks.variations.tasks import variation_analysis
 from VarViewDjango.utils.generate_uuid import generate_unique_id
-
+from VarViewDjango.utils.cleanup import cleanup_expired_tasks
 SNAKEMAKE_CONFIG_ROOT = settings.SNAKEMAKE_CONFIG_ROOT
+logger = logging.getLogger(__name__)
 
 
 class VariationAnalysisCreateAPIView(APIView):
     """
     提交变异分析任务
     """
+
+    def dispatch(self, request, *args, **kwargs):
+        # 在请求处理前执行清理
+        try:
+            cleanup_expired_tasks(CeleryTaskRecord)
+        except Exception as e:
+            logger.error(f"清理过期任务时发生错误: {e}")
+        return super().dispatch(request, *args, **kwargs)
 
     def post(self, request):
         serializer = VariationSubmissionSerializer(data=request.data)
@@ -62,6 +72,14 @@ class VariationAnalysisRetrieveAPIView(APIView):
     """
     查询任务状态
     """
+
+    def dispatch(self, request, *args, **kwargs):
+        # 在请求处理前执行清理
+        try:
+            cleanup_expired_tasks(CeleryTaskRecord)
+        except Exception as e:
+            logger.error(f"清理过期任务时发生错误: {e}")
+        return super().dispatch(request, *args, **kwargs)
 
     def get(self, request, task_id):
         try:

@@ -147,23 +147,25 @@ def variation_analysis(submission_data, task_id):
         snakemake_file_variation_analysis = os.path.join(SNAKEMAKE_CONFIG_ROOT, 'VariationAnalysis/smk/variation_analysis.smk')
         conda_prefix = os.environ.get('CONDA_PREFIX', '/opt/conda/envs')
         try:
-            snakemake(
+            success = snakemake(
                 snakefile=snakemake_file_variation_analysis,
                 config=config,
                 workdir=workdir,
-                quiet=True,
+                quiet=False,
                 use_conda=True,
                 conda_prefix=conda_prefix
             )
-            # 存储Snakemake运行结果
+            if not success:
+                raise RuntimeError("Snakemake execution returned failure status")
+
             print(f"Analysis completed successfully. Results in: {workdir}/final_result.json")
-            # 更新任务状态为 SUCCESS
             task_record.status = 'SUCCESS'
             final_result_file = f"{VARIATION_ROOT}{task_id}/final_result.json"
             task_record.task_output = read_json_file(final_result_file)
             task_record.completed_at = timezone.now()
             task_record.save()
             logger.info(f"Variation analysis completed for task {task_id}")
+
         except Exception as e:
             logger.error(f"Variation analysis failed for task {task_id}: {str(e)}")
             task_record.status = 'FAILURE'
@@ -171,7 +173,6 @@ def variation_analysis(submission_data, task_id):
             task_record.completed_at = timezone.now()
             task_record.save()
             raise e
-        # endregion
 
     except Exception as e:
         logger.error(f"Variation analysis failed for task {task_id}: {str(e)}")

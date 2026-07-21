@@ -1,9 +1,6 @@
-# Celery task container
-# Use base image with conda
+# Celery任务容器
+# 使用包含conda的基础镜像
 FROM continuumio/miniconda3:latest
-
-ARG NCBI_EMAIL
-ENV NCBI_EMAIL=${NCBI_EMAIL}
 
 ENV PYTHONUNBUFFERED=1 \
     TZ=Asia/Shanghai \
@@ -11,31 +8,31 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
-# Copy environment files
+# 复制环境文件
 COPY environment/environment.yml .
 COPY requirements.txt .
 
-# Install system dependencies
+# 安装系统依赖
 RUN apt-get update && apt-get install -y \
     build-essential \
     default-libmysqlclient-dev \
     pkg-config \
     && rm -rf /var/lib/apt/lists/*
 
-# Create conda environment
+# 创建conda环境
 RUN conda env create -f environment.yml && \
     conda clean -afy
 
-# Activate conda environment
+# 激活conda环境
 ENV PATH /opt/conda/envs/varview/bin:$PATH
 
-# Copy project files
+# 复制项目文件
 COPY . .
 
-# Copy Docker environment configuration
+# 复制Docker环境配置
 COPY docker/django/settings_docker.py VarViewDjango/settings/docker.py
 
-# Create log directory
+# 创建日志目录
 RUN mkdir -p /app/logs
 
 CMD ["celery", "-A", "celery_tasks.main", "worker", "--loglevel=info"]

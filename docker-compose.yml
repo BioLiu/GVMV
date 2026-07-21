@@ -1,11 +1,9 @@
-# Docker Compose file
+# Docker编排文件
 services:
     varview-django:
         build:
             context: .
             dockerfile: ./docker/django/Dockerfile
-            args:
-                NCBI_EMAIL: ${NCBI_EMAIL}   # NCBI
         container_name: varview-django
         depends_on:
             - varview-mysql
@@ -15,7 +13,7 @@ services:
             DEPLOY_MODE: docker
             DEBUG: ${DEBUG:-False}
             SECRET_KEY: ${SECRET_KEY:-django-insecure-default-key-change-this}
-            ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+            ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,gvmv.eurekaomics.cn}
             DB_NAME: ${DB_NAME:-varview}
             DB_USER: ${DB_USER:-varview}
             DB_PASSWORD: ${DB_PASSWORD:-varviewpassword}
@@ -26,8 +24,6 @@ services:
             REDIS_HOST: varview-redis
             REDIS_PORT: 6379
             REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_password_123}
-            # NCBI
-            NCBI_EMAIL: ${NCBI_EMAIL}
         ports:
             - "8000:8000"
         expose:
@@ -50,7 +46,8 @@ services:
         depends_on:
             - varview-django
         ports:
-            - "8080:8080" # HTTP
+            - "8080:8080" # HTTP重定向
+            - "8443:443"    # 将容器 443 端口映射到宿主机的 8443 端口
         expose:
             - 8080
         volumes:
@@ -126,8 +123,6 @@ services:
             REDIS_HOST: varview-redis
             REDIS_PORT: 6379
             REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_password_123}
-            # NCBI
-            NCBI_EMAIL: ${NCBI_EMAIL}
         volumes:
             - ./VarViewDjango/media:/app/VarViewDjango/media
             - ./logs:/app/logs

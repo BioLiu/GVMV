@@ -7,7 +7,8 @@ ENV NCBI_EMAIL=${NCBI_EMAIL}
 
 ENV PYTHONUNBUFFERED=1 \
     TZ=Asia/Shanghai \
-    DEPLOY_MODE=docker
+    DEPLOY_MODE=docker \
+    NCBI_EMAIL=build@placeholder.com
 
 WORKDIR /app
 

@@ -22,7 +22,6 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-p*o@o!h5ij@-64kd9*8t(
 
 # Application definition
 INSTALLED_APPS = [
-    'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',

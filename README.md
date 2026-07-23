@@ -1,5 +1,4 @@
 # GVMV: an interactive web server for gene variant map viewer
-Due to network issues, the local Docker deployment version runs slowly during testing; it is expected to be fully fixed and launched at 24:00 Beijing Time on July 27. The online version is fully operational, and users can use it first at https://gvmv.eurekaomics.cn.
 
 [![GitHub repo](https://img.shields.io/badge/GitHub-BioLiu%2FGVMV-blue)](https://github.com/BioLiu/GVMV.git)
 

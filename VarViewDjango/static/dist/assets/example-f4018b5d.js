@@ -328,7 +328,7 @@ NM_198576.4	c.4879+29G>T	.	intronic`,N=`NM_198576.4	c.464-442G>C	.	Congenital my
 NM_198576.4	c.464-96_464-95del	.	Congenital myasthenic syndrome 8
 NM_198576.4	c.464-95del	.	Inborn genetic diseases
 NM_198576.4	c.511+211C>T	.	Congenital myasthenic syndrome 8
-NM_198576.4	c.728-39C>A	.	None
+NM_198576.4	c.728-39C>A	.	No clinical features
 NM_198576.4	c.1177+109_1178-99del	.	Congenital myasthenic syndrome 8
 NM_198576.4	c.1178-6T>C	.	Congenital myasthenic syndrome 8
 NM_198576.4	c.1384+28G>A	.	Congenital myasthenic syndrome 8
@@ -347,7 +347,7 @@ NM_198576.4	c.3388+125T>C	.	Congenital myasthenic syndrome 8
 NM_198576.4	c.3388+145C>T	.	Congenital myasthenic syndrome 8
 NM_198576.4	c.3388+147C>T	.	Congenital myasthenic syndrome 8
 NM_198576.4	c.3388+176T>C	.	Congenital myasthenic syndrome 8
-NM_198576.4	c.3389-134C>T	.	None
+NM_198576.4	c.3389-134C>T	.	No clinical features
 NM_198576.4	c.3517-12T>C	.	Congenital myasthenic syndrome 8
 NM_198576.4	c.3558T>C	p.F1186=	Congenital myasthenic syndrome 8
 NM_198576.4	c.4106-89_4106-78del	.	Congenital myasthenic syndrome 8
